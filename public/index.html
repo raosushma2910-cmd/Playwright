@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <title>Login</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17212b;
+        background: #f4f6f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background:
+          radial-gradient(ellipse at 12% 15%, rgba(32, 132, 116, 0.1), transparent 34%),
+          radial-gradient(ellipse at 88% 85%, rgba(66, 105, 156, 0.08), transparent 32%),
+          #f4f6f8;
+      }
+
+      .login-card {
+        width: min(100%, 440px);
+        padding: 44px;
+        border: 1px solid #e8edf0;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(28, 43, 56, 0.1);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 6vw, 34px);
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        margin: 10px 0 30px;
+        color: #687581;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      label {
+        color: #34414d;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        height: 48px;
+        padding: 0 14px;
+        border: 1px solid #dce3e8;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: #17212b;
+        font: inherit;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      input::placeholder {
+        color: #a0aab3;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        border-color: #218875;
+        box-shadow: 0 0 0 3px rgba(33, 136, 117, 0.14);
+      }
+
+      .form-options {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        margin: 2px 0 24px;
+      }
+
+      .remember-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #52606c;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #218875;
+      }
+
+      button {
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .sign-in-button {
+        background: #197c69;
+        color: #fff;
+      }
+
+      .sign-in-button:hover {
+        background: #146c5b;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 24px 0;
+        color: #98a2aa;
+        font-size: 12px;
+      }
+
+      .divider::before,
+      .divider::after {
+        height: 1px;
+        flex: 1;
+        background: #e9edf0;
+        content: "";
+      }
+
+      .sign-up-button {
+        border: 1px solid #dce3e8;
+        background: #fff;
+        color: #34414d;
+      }
+
+      .sign-up-button:hover {
+        background: #f8fafb;
+      }
+
+      .signup-prompt {
+        margin: 20px 0 0;
+        color: #78848e;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 32px 24px;
+          border-radius: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-card">
+      <h1>Welcome back</h1>
+      <p class="intro">Sign in to your account to continue.</p>
+
+      <form>
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <label class="remember-option" for="remember-me">
+            <input id="remember-me" name="remember-me" type="checkbox" />
+            Remember me
+          </label>
+        </div>
+
+        <button class="sign-in-button" type="submit">Sign in</button>
+      </form>
+
+      <div class="divider" aria-hidden="true">or</div>
+      <button class="sign-up-button" type="button">Sign up</button>
+      <p class="signup-prompt">New here? Create an account to get started.</p>
+    </main>
+  </body>
+</html>
