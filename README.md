@@ -40,10 +40,26 @@ npx.cmd playwright test "tests/05_Locator_Commands/10_TC_Navigation.spec.ts"
 Run the Wingify free-trial validation test in headed mode:
 
 ```powershell
-npx.cmd playwright test "tests/wingyfy_free_trail.spec.ts" --headed
+npx.cmd playwright test "tests/Tasks/wingyfy_free_trail.spec.ts" --headed
 ```
 
 The test checks the invalid-email message after submitting the form and keeps the browser open for 10 seconds so the message can be observed.
+
+Run the CURA Healthcare Service test in headed mode:
+
+```powershell
+npx.cmd playwright test -g "CURA Healthcare Service" --headed
+```
+
+Run the Student Login test in headed mode. Set the practice account credentials in the current PowerShell session first; they are read from environment variables and are not stored in the test:
+
+```powershell
+$env:STUDENT_LOGIN_EMAIL = "your-practice-account-email"
+$env:STUDENT_LOGIN_PASSWORD = "your-practice-account-password"
+npx.cmd playwright test -g "Student Login Test" --headed
+```
+
+Task examples are under `tests/Tasks/`.
 
 The specs are organized by topic:
 
@@ -52,6 +68,7 @@ The specs are organized by topic:
 - `tests/03_Playwright_Codegen/` — generated cart login flow
 - `tests/04_BCP_Browser_BrowserContext_Page/` — browser, context, page, and device settings
 - `tests/05_Locator_Commands/` — locator and navigation examples
+- `tests/Tasks/` — CURA Healthcare Service, student login, and Wingify practice tests
 
 ## Standalone Playwright scripts
 
