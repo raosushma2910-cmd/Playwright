@@ -37,6 +37,22 @@ Run a specific spec (use forward slashes in the path filter):
 npx.cmd playwright test "tests/05_Locator_Commands/10_TC_Navigation.spec.ts"
 ```
 
+### Test reports
+
+The Playwright config runs the list, Allure, and custom reporters. Each run saves
+Allure results in `allure-results/` and creates a standalone `custom-report.html`
+at the project root. The custom report includes each test's status, duration,
+screenshots, and videos; the media files are stored in `test-results/`.
+
+Run a spec to generate the reports, then serve the Allure report:
+
+```powershell
+npx.cmd playwright test "tests/06_Locators/14_PW_Locators_CURA.spec.ts"
+npx.cmd allure serve allure-results
+```
+
+Open `custom-report.html` in a browser to view the standalone report.
+
 Run the Wingify free-trial validation test in headed mode:
 
 ```powershell
