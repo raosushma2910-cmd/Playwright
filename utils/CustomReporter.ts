@@ -6,12 +6,21 @@ import type {
   Reporter,
   TestCase,
   TestResult,
+  TestStep,
 } from '@playwright/test/reporter';
 
 type ReportAttachment = {
   name: string;
   contentType: string;
   path?: string;
+  body?: Buffer;
+};
+
+type ReportStep = {
+  title: string;
+  status: 'passed' | 'failed';
+  duration: number;
+  attachments: ReportAttachment[];
 };
 
 type ReportTest = {
@@ -20,6 +29,7 @@ type ReportTest = {
   status: TestResult['status'];
   duration: number;
   attachments: ReportAttachment[];
+  steps: ReportStep[];
 };
 
 function escapeHtml(value: string): string {
@@ -44,6 +54,43 @@ function attachmentUrl(rootDir: string, attachmentPath: string): string {
     .join('/');
 }
 
+function reportAttachments(attachments: TestStep['attachments']): ReportAttachment[] {
+  return attachments.map(({ name, contentType, path: attachmentPath, body }) => ({
+    name,
+    contentType,
+    path: attachmentPath,
+    body,
+  }));
+}
+
+function renderAttachments(rootDir: string, attachments: ReportAttachment[]): string {
+  return attachments.map((attachment) => {
+    const url = attachment.path
+      ? attachmentUrl(rootDir, attachment.path)
+      : attachment.body
+        ? `data:${attachment.contentType};base64,${attachment.body.toString('base64')}`
+        : undefined;
+
+    if (!url) {
+      return `<span class="attachment">${escapeHtml(attachment.name)}</span>`;
+    }
+
+    const safeUrl = escapeHtml(url);
+    const name = escapeHtml(attachment.name);
+    const contentType = escapeHtml(attachment.contentType);
+
+    if (attachment.contentType.startsWith('image/')) {
+      return `<a class="attachment" href="${safeUrl}"><img src="${safeUrl}" alt="${name}"></a>`;
+    }
+
+    if (attachment.contentType.startsWith('video/')) {
+      return `<video class="attachment" controls preload="metadata"><source src="${safeUrl}" type="${contentType}"></video>`;
+    }
+
+    return `<a class="attachment" href="${safeUrl}">${name}</a>`;
+  }).join('');
+}
+
 export default class CustomReporter implements Reporter {
   private readonly tests: ReportTest[] = [];
   private rootDir = process.cwd();
@@ -58,11 +105,15 @@ export default class CustomReporter implements Reporter {
       file: path.relative(this.rootDir, test.location.file),
       status: result.status,
       duration: result.duration,
-      attachments: result.attachments.map(({ name, contentType, path: attachmentPath }) => ({
-        name,
-        contentType,
-        path: attachmentPath,
-      })),
+      attachments: reportAttachments(result.attachments),
+      steps: result.steps
+        .filter((step) => step.category === 'test.step')
+        .map((step) => ({
+          title: step.title,
+          status: step.error ? 'failed' : 'passed',
+          duration: step.duration,
+          attachments: reportAttachments(step.attachments),
+        })),
     });
   }
 
@@ -73,30 +124,23 @@ export default class CustomReporter implements Reporter {
     }, {});
 
     const rows = this.tests.map((test) => {
-      const attachments = test.attachments.map((attachment) => {
-        if (!attachment.path) {
-          return `<span class="attachment">${escapeHtml(attachment.name)}</span>`;
-        }
-
-        const url = escapeHtml(attachmentUrl(this.rootDir, attachment.path));
-        const name = escapeHtml(attachment.name);
-        const contentType = escapeHtml(attachment.contentType);
-
-        if (attachment.contentType.startsWith('image/')) {
-          return `<a class="attachment" href="${url}"><img src="${url}" alt="${name}"></a>`;
-        }
-
-        if (attachment.contentType.startsWith('video/')) {
-          return `<video class="attachment" controls preload="metadata"><source src="${url}" type="${contentType}"></video>`;
-        }
-
-        return `<a class="attachment" href="${url}">${name}</a>`;
-      }).join('');
+      const attachments = renderAttachments(this.rootDir, test.attachments);
+      const steps = test.steps.length
+        ? `<ol class="steps">${test.steps.map((step) => `
+          <li>
+            <div class="step-heading">
+              <span class="status ${step.status}">${escapeHtml(step.status)}</span>
+              <strong>${escapeHtml(step.title)}</strong>
+              <span class="muted">${(step.duration / 1000).toFixed(1)}s</span>
+            </div>
+            <div class="step-attachments">${renderAttachments(this.rootDir, step.attachments)}</div>
+          </li>`).join('')}</ol>`
+        : '';
 
       const statusClass = test.status.replace(/[^a-z]/gi, '');
 
       return `<tr>
-        <td>${escapeHtml(test.title)}<small>${escapeHtml(test.file)}</small></td>
+        <td>${escapeHtml(test.title)}<small>${escapeHtml(test.file)}</small>${steps}</td>
         <td><span class="status ${statusClass}">${escapeHtml(test.status)}</span></td>
         <td>${(test.duration / 1000).toFixed(1)}s</td>
         <td class="attachments">${attachments || '<span class="muted">No attachments</span>'}</td>
@@ -131,6 +175,10 @@ export default class CustomReporter implements Reporter {
     .attachments { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
     .attachment img { display: block; max-width: 240px; max-height: 160px; object-fit: contain; }
     .attachment video { width: 260px; max-height: 180px; }
+    .steps { margin: 14px 0 0; padding-left: 24px; }
+    .steps li { padding: 8px 0; }
+    .step-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .step-attachments { margin-top: 8px; }
     @media (max-width: 700px) { body { padding: 16px; } table { font-size: 13px; } th, td { padding: 8px; } }
   </style>
 </head>

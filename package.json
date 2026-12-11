@@ -1,11 +1,16 @@
 {
   "dependencies": {
     "allure-commandline": "^2.46.2",
+    "dotenv": "^18.0.10",
     "playwright": "^1.65.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
     "allure-playwright": "^3.16.0",
     "tsx": "^4.23.15"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

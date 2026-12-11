@@ -4,3 +4,5 @@ playwright-report/
 allure-results/
 allure-report/
 custom-report.html
+.env
+user-session.json
