@@ -84,6 +84,9 @@ The specs are organized by topic:
 - `tests/03_Playwright_Codegen/` — generated cart login flow
 - `tests/04_BCP_Browser_BrowserContext_Page/` — browser, context, page, and device settings
 - `tests/05_Locator_Commands/` — locator and navigation examples
+- `tests/09_Multiple_Element_Filter/` — multi-element locators, footer filtering, checkboxes, and web table filters
+- `tests/10_Web Table/` — web table filtering and pagination examples
+- `tests/11_Web_Selection_Dropdown/` — single, multi-select, creatable, and async dropdown examples
 - `tests/Tasks/` — CURA Healthcare Service, student login, and Wingify practice tests
 
 ## Standalone Playwright scripts

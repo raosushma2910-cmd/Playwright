@@ -9,5 +9,7 @@ export default defineConfig({
   use: {
     screenshot: 'on',
     video: 'on',
+    headless: false,
+    viewport: { width: 1920, height: 1080 },
   },
 });
